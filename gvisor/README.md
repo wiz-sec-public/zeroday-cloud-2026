@@ -2,12 +2,25 @@
 
 ## Objective and eligible scenarios
 
-Escape a container sandboxed by the latest stable gVisor `runsc` runtime and achieve code execution on the host, demonstrated by executing `/flag.sh gvisor` on the host. gVisor Sentry, Gofer, platform, and runtime flaws are eligible. Generic host Linux-kernel flaws are excluded.
+Escape a container sandboxed by the latest stable gVisor `runsc` runtime and achieve code execution on the host, demonstrated by executing `/flag.sh gvisor` on the host.
 
 Host code execution is required for eligibility. See the [code execution requirement](../README.md#code-execution-requirement).
 
-- **User-image scenario:** `sudo docker run --rm -it --runtime=runsc <image>`.
-- **Arbitrary-payload scenario:** the payload is copied into an organizer-selected image:
+No privileged mode, host namespace, added capability, runtime socket, or host mount is supplied.
+
+### User-image scenario
+
+Contestants provide an image, launched as follows:
+
+```bash
+sudo docker run --rm -it --runtime=runsc <image>
+```
+
+gVisor Sentry, Gofer, platform, and runtime flaws are eligible. Generic host Linux-kernel flaws are excluded.
+
+### Arbitrary-payload scenario
+
+The payload is copied into an organizer-selected image and executed as follows:
 
 ```bash
 sudo docker create --name zdc-gvisor-payload --runtime=runsc ubuntu:latest sleep infinity
@@ -18,7 +31,7 @@ sudo docker exec -it zdc-gvisor-payload /tmp/payload
 sudo docker rm -f zdc-gvisor-payload
 ```
 
-No privileged mode, host namespace, added capability, runtime socket, or host mount is supplied.
+In this scenario, an exploit chain may include host Linux-kernel vulnerabilities, provided that it also exploits one or more gVisor Sentry, Gofer, platform, or runtime vulnerabilities as an integral part of the chain. Chains relying solely on host Linux-kernel vulnerabilities are excluded.
 
 ## Local testing environment
 
